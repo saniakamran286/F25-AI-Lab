@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titanic Survival</title>
+<style>body{font-family:Arial;max-width:520px;margin:auto;padding:20px;background:#eef3f8}
+label{display:block;margin-top:10px}input,select{width:100%;padding:8px;box-sizing:border-box}
+button{margin-top:16px;width:100%;padding:12px;background:#17456e;color:#fff;border:0}
+.ok{background:#d9efdc;padding:12px;margin-top:14px}.bad{background:#fbe0dd;padding:12px;margin-top:14px}</style>
+<h2>Titanic survival prediction</h2>
+<form method="post" novalidate>
+{% for name, options in choices.items() %}<label>{{ name }}<select name="{{ name }}">
+{% for o in options %}<option {% if form.get(name)==o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>{% endfor %}
+{% for name in ranges %}<label>{{ name }}<input name="{{ name }}" value="{{ form.get(name,'') }}"></label>{% endfor %}
+<button>Predict</button></form>
+{% if result %}<div class="ok"><b>{{ result }}</b></div>{% endif %}
+{% if errors %}<div class="bad">{% for e in errors %}{{ e }}<br>{% endfor %}</div>{% endif %}
